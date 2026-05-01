@@ -30,14 +30,14 @@ mcp = FastMCP(
     instructions=(
         "A simple MCP server to Send Messages, Delete Messages, "
         "List Channels, Create Channels, and Delete (Archive) Channels "
+        
         "in Slack via the official Slack Web API."
     ),
 )
 
 
-# ════════════════════════════════════════════════════════════
 #  TOOL 1 — send_message
-# ════════════════════════════════════════════════════════════
+
 @mcp.tool()
 def send_message(channel: str, text: str) -> str:
     """
@@ -138,8 +138,8 @@ def delete_message(channel: str, message_ts: str) -> str:
 
 
 if __name__ == "__main__":
-    print("🚀 Slack MCP Server starting (stdio)…", flush=True)
-    port = int(os.environ.get("PORT", 8000))
+    print("🚀 Slack MCP Server starting http", flush=True)
+    port = int(os.environ.get("MCP_SERVER_PORT", 8000))
     mcp.run(
         transport="http",
         host="0.0.0.0",

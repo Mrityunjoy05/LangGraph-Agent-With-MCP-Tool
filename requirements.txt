@@ -15,3 +15,5 @@ langgraph-checkpoint-sqlite
 streamlit
 
 pygithub
+
+slack-sdk
